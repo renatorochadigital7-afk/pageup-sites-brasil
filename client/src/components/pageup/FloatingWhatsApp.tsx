@@ -1,4 +1,3 @@
-import { MessageCircle } from "lucide-react";
 import { pageCopy, whatsappUrl } from "../../content/pageup";
 
 export default function FloatingWhatsApp() {
@@ -11,8 +10,7 @@ export default function FloatingWhatsApp() {
       aria-label="Falar com a PageUp pelo WhatsApp no número +55 77 98818-0629. Abre uma mensagem pronta em português."
       title="Falar com a PageUp pelo WhatsApp"
     >
-      <MessageCircle size={21} aria-hidden="true" />
-      <span className="floating-contact__label">WhatsApp</span>
+      <img className="floating-contact__icon" src="/brand/whatsapp-logo.png" alt="" aria-hidden="true" />
     </a>
   );
 }

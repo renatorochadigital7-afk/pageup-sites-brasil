@@ -1,13 +1,9 @@
 import { ArrowDown, ArrowRight, ArrowUpRight, LockKeyhole, Sparkles } from "lucide-react";
-import { getPortfolio, PageCopy, whatsappUrl } from "../../content/pageup";
+import { PageCopy, whatsappUrl } from "../../content/pageup";
 
 type Props = { copy: PageCopy };
 
 export default function Hero({ copy }: Props) {
-  const portfolioProjects = getPortfolio();
-  const featuredProject = portfolioProjects.find((project) => project.name === "Ponte São João") ?? portfolioProjects[0];
-  const featuredIndex = portfolioProjects.findIndex((project) => project.name === featuredProject.name) + 1;
-  const projectDomain = new URL(featuredProject.url).hostname.replace(/^www\./, "");
   const startingPrice = `${copy.plans.currency} ${copy.plansData[0].price}`;
 
   return (
@@ -30,29 +26,52 @@ export default function Hero({ copy }: Props) {
           <a className="hero-scroll" href="#projetos"><span className="hero-scroll__icon"><ArrowDown size={15} aria-hidden="true" /></span><span>{copy.hero.scrollHint}</span></a>
         </div>
 
-        <div className="hero-stage" data-reveal role="group" aria-label={`${copy.hero.featuredLabel}: ${featuredProject.name}, clínica odontológica`}>
+        <div className="hero-stage" data-reveal role="group" aria-label={copy.hero.alt}>
           <div className="hero-stage__halo" aria-hidden="true" />
           <div className="hero-stage__orbit" aria-hidden="true"><span /><span /><span /></div>
           <div className="hero-stage__label" aria-hidden="true"><i />{copy.hero.featuredLabel}</div>
-          <a className="hero-browser" href={featuredProject.url} target="_blank" rel="noreferrer" aria-label={`Abrir o website da clínica odontológica ${featuredProject.name}`}>
-            <div className="hero-browser__bar" aria-hidden="true">
+          <div className="hero-browser" aria-hidden="true">
+            <div className="hero-browser__bar">
               <span className="hero-browser__dots"><i /><i /><i /></span>
-              <span className="hero-browser__address"><LockKeyhole size={11} /><span>{projectDomain}</span></span>
+              <span className="hero-browser__address"><LockKeyhole size={11} /><span>www.pageupsites.com</span></span>
               <span className="hero-browser__external"><ArrowUpRight size={14} /></span>
             </div>
             <div className="hero-browser__screen">
-              <img src={`/portfolio/${featuredProject.image}`} alt={`${copy.hero.alt} ${featuredProject.name}.`} fetchPriority="high" decoding="async" />
+              <div className="hero-studio-preview">
+                <div className="hero-studio-preview__nav">
+                  <span className="hero-studio-preview__brand"><img src="/brand/pageup-sites-mark.svg" alt="" /><strong>PageUp <small>SITES</small></strong></span>
+                  <span className="hero-studio-preview__links"><i>Planos</i><i>Projetos</i><i>Contato</i></span>
+                  <span className="hero-studio-preview__contact">Fale conosco <ArrowUpRight size={11} /></span>
+                </div>
+                <div className="hero-studio-preview__body">
+                  <div className="hero-studio-preview__copy">
+                  <span className="hero-studio-preview__eyebrow">Presença digital · Brasil</span>
+                  <h2>Sites e landing pages para marcas reais.</h2>
+                  <span className="hero-studio-preview__description">Design profissional para apresentar o valor do seu negócio.</span>
+                  <span className="hero-studio-preview__button">Conheça os planos <ArrowRight size={12} /></span>
+                  </div>
+                  <div className="hero-studio-preview__visual">
+                    <small>PAGEUP® · SITES</small>
+                    <strong>Sites</strong>
+                    <em>&amp; landing pages</em>
+                    <span>Profissionais. Responsivos.</span>
+                  </div>
+                </div>
+                <div className="hero-studio-preview__services">
+                  <div><small>01</small><strong>Landing pages</strong></div>
+                  <div><small>02</small><strong>Sites profissionais</strong></div>
+                  <div><small>03</small><strong>Design responsivo</strong></div>
+                </div>
+              </div>
             </div>
-            <div className="hero-browser__footline" aria-hidden="true">
-              <span><i />{copy.hero.featuredLabel}</span><span>PAGEUP® · PROJETO REAL</span>
-            </div>
-          </a>
-          <a className="hero-project-card" href={featuredProject.url} target="_blank" rel="noreferrer" aria-label={`Abrir o site da clínica odontológica ${featuredProject.name}`}>
-            <span className="hero-project-card__index">{String(featuredIndex).padStart(2, "0")} <i>/ 12</i></span>
+            <div className="hero-browser__footline"><span><i />PageUp Sites</span><span>Criação digital · Brasil</span></div>
+          </div>
+          <a className="hero-project-card" href="#solucoes" aria-label="Ver planos e preços em reais">
+            <span className="hero-project-card__index" aria-hidden="true">R$</span>
             <span className="hero-project-card__text">
-              <small>{featuredProject.category}</small>
-              <strong>{featuredProject.name}</strong>
-              <em>{projectDomain}</em>
+              <small>Planos PageUp</small>
+              <strong>Veja os planos</strong>
+              <em>Opções e preços em reais</em>
             </span>
             <span className="hero-project-card__arrow"><ArrowUpRight size={17} aria-hidden="true" /></span>
           </a>
@@ -62,7 +81,7 @@ export default function Hero({ copy }: Props) {
           <span className="hero-stage__spark" aria-hidden="true"><Sparkles size={18} /></span>
         </div>
       </div>
-      <div className="hero-bottomline" aria-hidden="true"><span>Estratégia & design</span><span>Sites para marcas reais</span><span>Feito pela PageUp</span></div>
+      <div className="hero-bottomline" aria-hidden="true"><span>Estratégia &amp; design</span><span>Sites para marcas reais</span><span>Feito pela PageUp</span></div>
     </section>
   );
 }
