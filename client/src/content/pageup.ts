@@ -4,6 +4,7 @@ export type Project = {
   name: string;
   url: string;
   image: string;
+  imageKind?: "website" | "photo";
   category: Record<Locale, string>;
 };
 
@@ -30,6 +31,9 @@ export type PageCopy = {
     primaryCta: string;
     secondaryCta: string;
     featuredLabel: string;
+    priceLabel: string;
+    projectCountLabel: string;
+    scrollHint: string;
     alt: string;
   };
   portfolio: {
@@ -78,6 +82,7 @@ export const portfolio: Project[] = [
     name: "AME Ar-Condicionado",
     url: "https://www.amearcondicionado.com.br/",
     image: "ame-ar-condicionado-20261218.webp",
+    imageKind: "photo",
     category: { br: "Climatização · Porto Alegre", pt: "Climatização · Porto Alegre" },
   },
   {
@@ -144,6 +149,7 @@ export const portfolio: Project[] = [
     name: "Hard Metal",
     url: "https://www.hardmetal.com.br/",
     image: "hard-metal-20261219.webp",
+    imageKind: "photo",
     category: { br: "Serralheria · Porto Alegre", pt: "Serralharia · Porto Alegre" },
   },
 ];
@@ -218,7 +224,10 @@ export const pageContent: Record<Locale, PageCopy> = {
       primaryCta: "Conheça os projetos",
       secondaryCta: "Fale pelo WhatsApp",
       featuredLabel: "Projeto em destaque",
-      alt: "Imagem editorial luminosa de um estúdio digital contemporâneo, criada para a PageUp.",
+      priceLabel: "Projetos a partir de",
+      projectCountLabel: "projetos reais",
+      scrollHint: "Role para conhecer",
+      alt: "Captura de um website real criado pela PageUp.",
     },
     portfolio: {
       eyebrow: "Portfólio PageUp Sites",
@@ -250,7 +259,7 @@ export const pageContent: Record<Locale, PageCopy> = {
         { number: "02", title: "Alinhe os detalhes", description: "Converse com a PageUp sobre o objetivo, o conteúdo e o domínio do seu site." },
         { number: "03", title: "Coloque seu negócio online", description: "Apresente sua empresa com uma presença digital profissional." },
       ],
-      imageAlt: "Mesa de estúdio luminosa com rascunhos visuais e materiais de criação digital.",
+      imageAlt: "Diagrama visual com as três etapas do processo de criação de um site.",
       imageCaption: "Um processo simples, com acompanhamento direto.",
     },
     contact: {
@@ -277,7 +286,10 @@ export const pageContent: Record<Locale, PageCopy> = {
       primaryCta: "Ver projetos",
       secondaryCta: "Pedir proposta",
       featuredLabel: "Projeto em destaque",
-      alt: "Imagem editorial luminosa de um estúdio digital contemporâneo, criada para a PageUp.",
+      priceLabel: "Websites a partir de",
+      projectCountLabel: "websites reais",
+      scrollHint: "Desça para conhecer",
+      alt: "Captura de um website real criado pela PageUp.",
     },
     portfolio: {
       eyebrow: "Projetos PageUp Sites",
@@ -309,7 +321,7 @@ export const pageContent: Record<Locale, PageCopy> = {
         { number: "02", title: "Partilhe os detalhes", description: "Conte-nos o que pretende apresentar e quais as funcionalidades de que precisa." },
         { number: "03", title: "Dê vida ao projeto", description: "Receba a proposta e avance para uma presença digital profissional." },
       ],
-      imageAlt: "Mesa de estúdio luminosa com rascunhos visuais e materiais de criação digital.",
+      imageAlt: "Diagrama visual com as três etapas do processo de criação de um website.",
       imageCaption: "Acompanhamento próximo, do primeiro contacto à publicação.",
     },
     contact: {
@@ -326,13 +338,11 @@ export const pageContent: Record<Locale, PageCopy> = {
 };
 
 export function getPortfolio(locale: Locale): Project[] {
-  if (locale === "pt") {
-    const portugalFeatured = portfolio.find((project) => project.name === "Smile More Clinic");
-    if (portugalFeatured) {
-      return [portugalFeatured, ...portfolio.filter((project) => project !== portugalFeatured)];
-    }
-  }
-  return portfolio;
+  const featuredName = locale === "pt" ? "Smile More Clinic" : "Agency Ads";
+  const featuredProject = portfolio.find((project) => project.name === featuredName);
+  return featuredProject
+    ? [featuredProject, ...portfolio.filter((project) => project !== featuredProject)]
+    : portfolio;
 }
 
 export function whatsappUrl(message: string): string {

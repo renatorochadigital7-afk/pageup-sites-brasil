@@ -1,7 +1,5 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { PageCopy } from "../../content/pageup";
-
-const generatedProcess = "/manus-storage/public/async-images/PCP4qGnCu4BlydfKUfVv7w/image-2.webp";
 
 type Props = { copy: PageCopy };
 
@@ -23,9 +21,29 @@ export default function Process({ copy }: Props) {
             ))}
           </div>
         </div>
-        <figure className="process-visual" data-reveal>
-          <img src={generatedProcess} alt={copy.process.imageAlt} loading="lazy" />
-          <figcaption><span className="process-visual__mark">P.</span>{copy.process.imageCaption}</figcaption>
+        <figure className="process-visual" data-reveal role="img" aria-label={copy.process.imageAlt}>
+          <div className="process-visual__panel" aria-hidden="true">
+            <div className="process-visual__header">
+              <span className="process-visual__brand"><b>P.</b><span>PAGEUP<br /><small>WEB STUDIO</small></span></span>
+              <span className="process-visual__status"><i />{copy.process.steps.length} etapas</span>
+            </div>
+            <div className="process-visual__rule" />
+            <div className="process-visual__intro">
+              <span><Sparkles size={13} /> PAGEUP SITES</span>
+              <strong>{copy.process.steps[0].title}</strong>
+              <i /><i /><i />
+            </div>
+            <div className="process-visual__timeline">
+              {copy.process.steps.map((step, index) => (
+                <div className={`process-visual__phase${index === copy.process.steps.length - 1 ? " process-visual__phase--complete" : ""}`} key={step.number}>
+                  <span className="process-visual__phase-number">{step.number}</span>
+                  <strong>{step.title}</strong>
+                  <span className="process-visual__phase-mark">{index === copy.process.steps.length - 1 ? "✓" : "↗"}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <figcaption><span className="process-visual__mark"><Sparkles size={14} aria-hidden="true" /></span>{copy.process.imageCaption}</figcaption>
         </figure>
       </div>
     </section>
