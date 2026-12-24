@@ -4,7 +4,9 @@ import { getPortfolio, PageCopy, whatsappUrl } from "../../content/pageup";
 type Props = { copy: PageCopy };
 
 export default function Hero({ copy }: Props) {
-  const featuredProject = getPortfolio()[0];
+  const portfolioProjects = getPortfolio();
+  const featuredProject = portfolioProjects.find((project) => project.name === "Ponte São João") ?? portfolioProjects[0];
+  const featuredIndex = portfolioProjects.findIndex((project) => project.name === featuredProject.name) + 1;
   const projectDomain = new URL(featuredProject.url).hostname.replace(/^www\./, "");
   const startingPrice = `${copy.plans.currency} ${copy.plansData[0].price}`;
 
@@ -28,11 +30,11 @@ export default function Hero({ copy }: Props) {
           <a className="hero-scroll" href="#projetos"><span className="hero-scroll__icon"><ArrowDown size={15} aria-hidden="true" /></span><span>{copy.hero.scrollHint}</span></a>
         </div>
 
-        <div className="hero-stage" data-reveal role="group" aria-label={`${copy.hero.featuredLabel}: ${featuredProject.name}`}>
+        <div className="hero-stage" data-reveal role="group" aria-label={`${copy.hero.featuredLabel}: ${featuredProject.name}, clínica odontológica`}>
           <div className="hero-stage__halo" aria-hidden="true" />
           <div className="hero-stage__orbit" aria-hidden="true"><span /><span /><span /></div>
           <div className="hero-stage__label" aria-hidden="true"><i />{copy.hero.featuredLabel}</div>
-          <a className="hero-browser" href={featuredProject.url} target="_blank" rel="noreferrer" aria-label={`Abrir o website ${featuredProject.name}`}>
+          <a className="hero-browser" href={featuredProject.url} target="_blank" rel="noreferrer" aria-label={`Abrir o website da clínica odontológica ${featuredProject.name}`}>
             <div className="hero-browser__bar" aria-hidden="true">
               <span className="hero-browser__dots"><i /><i /><i /></span>
               <span className="hero-browser__address"><LockKeyhole size={11} /><span>{projectDomain}</span></span>
@@ -45,8 +47,8 @@ export default function Hero({ copy }: Props) {
               <span><i />{copy.hero.featuredLabel}</span><span>PAGEUP® · PROJETO REAL</span>
             </div>
           </a>
-          <a className="hero-project-card" href={featuredProject.url} target="_blank" rel="noreferrer">
-            <span className="hero-project-card__index">01 <i>/ 12</i></span>
+          <a className="hero-project-card" href={featuredProject.url} target="_blank" rel="noreferrer" aria-label={`Abrir o site da clínica odontológica ${featuredProject.name}`}>
+            <span className="hero-project-card__index">{String(featuredIndex).padStart(2, "0")} <i>/ 12</i></span>
             <span className="hero-project-card__text">
               <small>{featuredProject.category}</small>
               <strong>{featuredProject.name}</strong>

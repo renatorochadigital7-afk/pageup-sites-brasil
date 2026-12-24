@@ -260,8 +260,9 @@ button:focus-visible, a:focus-visible { outline: 3px solid rgba(49, 91, 232, .64
 .site-footer__whatsapp { display: inline-flex; align-items: center; gap: 7px; color: var(--pu-blue) !important; font-size: 10px; font-weight: 700; }
 .site-footer__bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; color: #858b84; font-size: 8px; }
 .site-footer__bottom a { color: #646b65 !important; }
-.floating-contact { position: fixed; z-index: 40; right: 23px; bottom: 21px; display: inline-flex; min-height: 46px; align-items: center; gap: 9px; border: 1px solid rgba(255, 255, 255, .62); border-radius: 99px; padding: 0 16px; background: var(--pu-blue); color: white !important; box-shadow: 0 9px 28px rgba(49, 91, 232, .29); font-size: 10px; font-weight: 700; transition: transform .2s ease, box-shadow .2s ease; }
-.floating-contact:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(49, 91, 232, .36); }
+.floating-contact { position: fixed; z-index: 60; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: inline-flex; min-height: 54px; align-items: center; gap: 10px; border: 1px solid rgba(255, 255, 255, .78); border-radius: 99px; padding: 0 19px; background: #075e54; color: white !important; box-shadow: 0 9px 28px rgba(7, 94, 84, .28); font-size: 14px; font-weight: 700; transition: transform .2s ease, box-shadow .2s ease; }
+.floating-contact svg { flex: 0 0 auto; }
+.floating-contact:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(7, 94, 84, .36); }
 
 [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .65, .25, 1); }
 [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
@@ -404,6 +405,120 @@ button:focus-visible, a:focus-visible { outline: 3px solid rgba(49, 91, 232, .64
   .site-footer__bottom { align-items: flex-start; flex-direction: column; gap: 7px; font-size: 7px; }
   .floating-contact { right: 11px; bottom: 11px; min-height: 42px; padding: 0 12px; font-size: 9px; }
 }
+
+/* Revisão de legibilidade: preservar títulos display e elevar o texto funcional. */
+.pageup-site { font-size: 16px; }
+.pageup-site p { font-size: 16px; line-height: 1.7; }
+.pageup-site .button,
+.pageup-site .site-nav > a:not(.site-nav__mobile-contact),
+.pageup-site .site-nav__mobile-contact { font-size: 14px; }
+.pageup-site .brand__copy small,
+.pageup-site .site-footer__nav > span,
+.pageup-site .site-footer__bottom,
+.pageup-site .hero-copy__eyebrow,
+.pageup-site .hero-copy__eyebrow b,
+.pageup-site .eyebrow,
+.pageup-site .hero-stage__label,
+.pageup-site .hero-copy__price-label,
+.pageup-site .hero-copy__price-plan,
+.pageup-site .hero-scroll,
+.pageup-site .hero-project-card__text small,
+.pageup-site .hero-project-card__text em,
+.pageup-site .hero-project-card__index i,
+.pageup-site .hero-stage__count,
+.pageup-site .project-card__number,
+.pageup-site .plan-card__topline,
+.pageup-site .plan-card__topline > span:last-child,
+.pageup-site .plan-card__caption,
+.pageup-site .plan-card__fineprint,
+.pageup-site .included-panel__note,
+.pageup-site .process-step__number,
+.pageup-site .process-visual__brand,
+.pageup-site .process-visual__brand small,
+.pageup-site .process-visual__status,
+.pageup-site .process-visual__intro > span,
+.pageup-site .process-visual__phase-number,
+.pageup-site .process-visual__phase strong,
+.pageup-site .process-visual figcaption,
+.pageup-site .contact-section__reassurance { font-size: 12px; }
+.pageup-site .hero-bottomline { font-size: 11px; }
+.pageup-site .hero-browser__address,
+.pageup-site .project-card__chrome-url { font-size: 11px; }
+.pageup-site .hero-browser__footline { font-size: 10px; }
+.pageup-site .hero-project-card__text strong { font-size: 16px; }
+.pageup-site .project-card__details h3 { font-size: 17px; }
+.pageup-site .project-card__details p { font-size: 13px; }
+.pageup-site .project-card__action { font-size: 13px; }
+.pageup-site .plan-card li { font-size: 14px; }
+.pageup-site .included-item { font-size: 15px; }
+.pageup-site .process-step h3 { font-size: 16px; }
+.pageup-site .site-footer__nav { font-size: 14px; }
+.pageup-site .site-footer__whatsapp { font-size: 14px; }
+.pageup-site .portfolio-closer { font-size: 14px; }
+.pageup-site .site-footer { padding-bottom: 84px; }
+
+@media (max-width: 850px) {
+  .pageup-site .site-nav { gap: 12px; }
+  .pageup-site .site-nav > a:not(.site-nav__mobile-contact) { font-size: 13px; }
+}
+
+@media (max-width: 620px) {
+  .pageup-site p { font-size: 15px; line-height: 1.7; }
+  .pageup-site .site-nav > a:not(.site-nav__mobile-contact),
+  .pageup-site .site-nav__mobile-contact { font-size: 15px; }
+  .pageup-site .hero-copy__eyebrow,
+  .pageup-site .hero-copy__eyebrow b,
+  .pageup-site .eyebrow,
+  .pageup-site .hero-stage__label,
+  .pageup-site .hero-copy__price-label,
+  .pageup-site .hero-copy__price-plan,
+  .pageup-site .hero-scroll { font-size: 11px; }
+  .pageup-site .hero-copy__description { font-size: 15px; }
+  .pageup-site .hero-actions .button { font-size: 13px; }
+  .pageup-site .hero-project-card__text small,
+  .pageup-site .hero-project-card__text em,
+  .pageup-site .hero-stage__count,
+  .pageup-site .project-card__number,
+  .pageup-site .plan-card__topline,
+  .pageup-site .plan-card__caption,
+  .pageup-site .plan-card__fineprint,
+  .pageup-site .included-panel__note,
+  .pageup-site .process-step__number,
+  .pageup-site .process-visual__brand,
+  .pageup-site .process-visual__brand small,
+  .pageup-site .process-visual__status,
+  .pageup-site .process-visual__intro > span,
+  .pageup-site .process-visual__phase-number,
+  .pageup-site .process-visual__phase strong,
+  .pageup-site .process-visual figcaption,
+  .pageup-site .contact-section__reassurance,
+  .pageup-site .site-footer__nav > span,
+  .pageup-site .site-footer__bottom { font-size: 11px; }
+  .pageup-site .hero-bottomline { gap: 8px; font-size: 10px; letter-spacing: .04em; white-space: normal; }
+  .pageup-site .hero-browser__address,
+  .pageup-site .project-card__chrome-url { font-size: 10px; }
+  .pageup-site .hero-browser__footline { font-size: 9px; letter-spacing: .06em; }
+  .pageup-site .hero-project-card__index { font-size: 14px; }
+  .pageup-site .hero-project-card__index i { font-size: 10px; }
+  .pageup-site .hero-project-card__text strong { font-size: 15px; }
+  .pageup-site .project-card__details { align-items: flex-start; }
+  .pageup-site .project-card__details > div { min-width: 0; }
+  .pageup-site .project-card__details h3 { font-size: 16px; }
+  .pageup-site .project-card__details p { font-size: 13px; overflow-wrap: anywhere; }
+  .pageup-site .project-card__action { font-size: 12px; white-space: nowrap; }
+  .pageup-site .plan-card li { font-size: 14px; }
+  .pageup-site .included-item { font-size: 14px; }
+  .pageup-site .process-step h3 { font-size: 15px; }
+  .pageup-site .process-visual__phase strong { font-size: 11px; }
+  .pageup-site .portfolio-closer { font-size: 14px; }
+  .pageup-site .site-footer__nav { font-size: 14px; }
+  .pageup-site .site-footer__whatsapp { font-size: 14px; }
+  .pageup-site .contact-section { padding-bottom: 112px; }
+  .pageup-site .site-footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .floating-contact { right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); width: 54px; height: 54px; min-height: 54px; justify-content: center; gap: 0; border-radius: 50%; padding: 0; }
+  .floating-contact__label { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
