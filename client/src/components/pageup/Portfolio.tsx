@@ -1,10 +1,10 @@
 import { ArrowUpRight, LockKeyhole } from "lucide-react";
-import { getPortfolio, Locale, PageCopy } from "../../content/pageup";
+import { getPortfolio, PageCopy } from "../../content/pageup";
 
-type Props = { locale: Locale; copy: PageCopy };
+type Props = { copy: PageCopy };
 
-export default function Portfolio({ locale, copy }: Props) {
-  const projects = getPortfolio(locale);
+export default function Portfolio({ copy }: Props) {
+  const projects = getPortfolio();
 
   return (
     <section className="section portfolio-section" id="projetos" aria-labelledby="portfolio-title">
@@ -32,12 +32,12 @@ export default function Portfolio({ locale, copy }: Props) {
                       <ArrowUpRight className="project-card__chrome-arrow" size={13} />
                     </div>
                   )}
-                  <img src={`/portfolio/${project.image}`} alt={isPhoto ? `Imagem de projeto da ${project.name}` : `Captura do website ${project.name}`} loading={index < 2 ? "eager" : "lazy"} decoding="async" />
+                  <img src={`/portfolio/${project.image}`} alt={isPhoto ? `Fotografia de projeto da ${project.name}` : `Captura do website ${project.name}`} loading={index < 2 ? "eager" : "lazy"} decoding="async" />
                   <span className="project-card__number">{String(index + 1).padStart(2, "0")} <i>/ 12</i></span>
                   <span className="project-card__open" aria-hidden="true"><ArrowUpRight size={19} /></span>
                 </div>
                 <div className="project-card__details">
-                  <div><h3>{project.name}</h3><p>{project.category[locale]}</p></div>
+                  <div><h3>{project.name}</h3><p>{project.category}</p></div>
                   <span className="project-card__action">{copy.portfolio.cardAction}<ArrowUpRight size={14} aria-hidden="true" /></span>
                 </div>
               </a>

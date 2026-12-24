@@ -5,22 +5,19 @@ import Portfolio from "../components/pageup/Portfolio";
 import Process from "../components/pageup/Process";
 import SiteFooter from "../components/pageup/SiteFooter";
 import SiteHeader from "../components/pageup/SiteHeader";
-import { Locale, pageContent } from "../content/pageup";
+import { pageCopy } from "../content/pageup";
 import "./pageup.css";
-
-const locale: Locale = typeof window !== "undefined" && window.location.pathname.startsWith("/pt") ? "pt" : "br";
-const copy = pageContent[locale];
 
 export default function Home() {
   useEffect(() => {
-    document.documentElement.lang = copy.htmlLang;
-    document.title = copy.title;
+    document.documentElement.lang = pageCopy.htmlLang;
+    document.title = pageCopy.title;
     const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    if (description) description.content = copy.description;
+    if (description) description.content = pageCopy.description;
     const ogTitle = document.querySelector<HTMLMetaElement>('meta[property="og:title"]');
-    if (ogTitle) ogTitle.content = copy.title;
+    if (ogTitle) ogTitle.content = pageCopy.title;
     const ogDescription = document.querySelector<HTMLMetaElement>('meta[property="og:description"]');
-    if (ogDescription) ogDescription.content = copy.description;
+    if (ogDescription) ogDescription.content = pageCopy.description;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const targets = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
@@ -42,16 +39,16 @@ export default function Home() {
   }, []);
 
   return (
-    <div className={`pageup-site pageup-site--${locale}`}>
-      <a className="skip-link" href="#conteudo">Saltar para o conteúdo</a>
-      <SiteHeader locale={locale} copy={copy} />
+    <div className="pageup-site pageup-site--br">
+      <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
+      <SiteHeader copy={pageCopy} />
       <main id="conteudo">
-        <Hero locale={locale} copy={copy} />
-        <Portfolio locale={locale} copy={copy} />
-        <Plans locale={locale} copy={copy} />
-        <Process copy={copy} />
+        <Hero copy={pageCopy} />
+        <Portfolio copy={pageCopy} />
+        <Plans copy={pageCopy} />
+        <Process copy={pageCopy} />
       </main>
-      <SiteFooter copy={copy} />
+      <SiteFooter copy={pageCopy} />
     </div>
   );
 }

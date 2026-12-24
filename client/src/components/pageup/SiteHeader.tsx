@@ -1,10 +1,10 @@
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useState } from "react";
-import { PageCopy, Locale, whatsappUrl } from "../../content/pageup";
+import { PageCopy, whatsappUrl } from "../../content/pageup";
 
-type Props = { locale: Locale; copy: PageCopy };
+type Props = { copy: PageCopy };
 
-export default function SiteHeader({ locale, copy }: Props) {
+export default function SiteHeader({ copy }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
 
@@ -29,10 +29,6 @@ export default function SiteHeader({ locale, copy }: Props) {
         </nav>
 
         <div className="site-header__actions">
-          <div className="locale-switch" aria-label="Escolha a versão regional">
-            <a href="/" className={locale === "br" ? "locale-switch__option is-active" : "locale-switch__option"} aria-current={locale === "br" ? "page" : undefined} aria-label="Português do Brasil">BR</a>
-            <a href="/pt" className={locale === "pt" ? "locale-switch__option is-active" : "locale-switch__option"} aria-current={locale === "pt" ? "page" : undefined} aria-label="Português de Portugal">PT</a>
-          </div>
           <a className="button button--header" href={whatsappUrl(copy.contact.shortMessage)} target="_blank" rel="noreferrer">
             {copy.nav.contact}<ArrowUpRight size={16} aria-hidden="true" />
           </a>

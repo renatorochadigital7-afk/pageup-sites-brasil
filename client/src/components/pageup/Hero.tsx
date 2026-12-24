@@ -1,10 +1,10 @@
 import { ArrowDown, ArrowRight, ArrowUpRight, LockKeyhole, Sparkles } from "lucide-react";
-import { getPortfolio, Locale, PageCopy, whatsappUrl } from "../../content/pageup";
+import { getPortfolio, PageCopy, whatsappUrl } from "../../content/pageup";
 
-type Props = { locale: Locale; copy: PageCopy };
+type Props = { copy: PageCopy };
 
-export default function Hero({ locale, copy }: Props) {
-  const featuredProject = getPortfolio(locale)[0];
+export default function Hero({ copy }: Props) {
+  const featuredProject = getPortfolio()[0];
   const projectDomain = new URL(featuredProject.url).hostname.replace(/^www\./, "");
   const startingPrice = `${copy.plans.currency} ${copy.plansData[0].price}`;
 
@@ -12,8 +12,8 @@ export default function Hero({ locale, copy }: Props) {
     <section className="hero-section" id="inicio" aria-labelledby="hero-title">
       <div className="hero-section__inner">
         <div className="hero-copy" data-reveal>
-          <div className="eyebrow"><span className="eyebrow__dot" />{copy.hero.eyebrow}</div>
-          <h1 id="hero-title">{copy.hero.titleStart}<br /><em>{copy.hero.titleEmphasis}</em></h1>
+          <div className="hero-copy__eyebrow"><span className="eyebrow__dot" /><span>{copy.hero.eyebrow}</span><b>01 — BRASIL</b></div>
+          <h1 id="hero-title"><span>{copy.hero.titleStart}</span><em>{copy.hero.titleEmphasis}</em></h1>
           <p className="hero-copy__description">{copy.hero.description}</p>
           <div className="hero-copy__price">
             <span className="hero-copy__price-icon"><Sparkles size={15} aria-hidden="true" /></span>
@@ -31,6 +31,7 @@ export default function Hero({ locale, copy }: Props) {
         <div className="hero-stage" data-reveal role="group" aria-label={`${copy.hero.featuredLabel}: ${featuredProject.name}`}>
           <div className="hero-stage__halo" aria-hidden="true" />
           <div className="hero-stage__orbit" aria-hidden="true"><span /><span /><span /></div>
+          <div className="hero-stage__label" aria-hidden="true"><i />{copy.hero.featuredLabel}</div>
           <a className="hero-browser" href={featuredProject.url} target="_blank" rel="noreferrer" aria-label={`Abrir o website ${featuredProject.name}`}>
             <div className="hero-browser__bar" aria-hidden="true">
               <span className="hero-browser__dots"><i /><i /><i /></span>
@@ -41,15 +42,15 @@ export default function Hero({ locale, copy }: Props) {
               <img src={`/portfolio/${featuredProject.image}`} alt={`${copy.hero.alt} ${featuredProject.name}.`} fetchPriority="high" decoding="async" />
             </div>
             <div className="hero-browser__footline" aria-hidden="true">
-              <span><i />{copy.hero.featuredLabel}</span><span>PAGEUP® · 2026</span>
+              <span><i />{copy.hero.featuredLabel}</span><span>PAGEUP® · PROJETO REAL</span>
             </div>
           </a>
           <a className="hero-project-card" href={featuredProject.url} target="_blank" rel="noreferrer">
-            <span className="hero-project-card__index">01 / 12</span>
+            <span className="hero-project-card__index">01 <i>/ 12</i></span>
             <span className="hero-project-card__text">
-              <small>{copy.hero.featuredLabel}</small>
+              <small>{featuredProject.category}</small>
               <strong>{featuredProject.name}</strong>
-              <em>{featuredProject.category[locale]}</em>
+              <em>{projectDomain}</em>
             </span>
             <span className="hero-project-card__arrow"><ArrowUpRight size={17} aria-hidden="true" /></span>
           </a>
@@ -59,7 +60,7 @@ export default function Hero({ locale, copy }: Props) {
           <span className="hero-stage__spark" aria-hidden="true"><Sparkles size={18} /></span>
         </div>
       </div>
-      <div className="hero-bottomline" aria-hidden="true"><span>Design digital</span><span>Experiência digital</span><span>Websites responsivos</span></div>
+      <div className="hero-bottomline" aria-hidden="true"><span>Estratégia & design</span><span>Sites para marcas reais</span><span>Feito pela PageUp</span></div>
     </section>
   );
 }

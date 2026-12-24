@@ -1,10 +1,10 @@
 import { ArrowUpRight, Check, Cloud, Code2, ShieldCheck } from "lucide-react";
-import { Locale, PageCopy, whatsappUrl } from "../../content/pageup";
+import { PageCopy, whatsappUrl } from "../../content/pageup";
 
-type Props = { locale: Locale; copy: PageCopy };
+type Props = { copy: PageCopy };
 const benefitIcons = [ShieldCheck, Cloud, Code2];
 
-export default function Plans({ locale, copy }: Props) {
+export default function Plans({ copy }: Props) {
   return (
     <section className="section plans-section" id="solucoes" aria-labelledby="plans-title">
       <div className="section__inner">
@@ -24,7 +24,7 @@ export default function Plans({ locale, copy }: Props) {
               <p className="plan-card__caption">{copy.plans.priceCaption}</p>
               <ul>{plan.features.map((feature) => <li key={feature}><Check size={15} aria-hidden="true" />{feature}</li>)}</ul>
               <a className={plan.featured ? "button button--primary plan-card__cta" : "button button--outline plan-card__cta"} href={whatsappUrl(plan.message)} target="_blank" rel="noreferrer">{copy.plans.choosePlan}<ArrowUpRight size={16} aria-hidden="true" /></a>
-              <p className="plan-card__fineprint">{locale === "br" ? "Sem cobrança antes da entrega do serviço." : "Sem compromisso nesta primeira conversa."}</p>
+              <p className="plan-card__fineprint">{copy.plans.finePrint}</p>
             </article>
           ))}
         </div>
